@@ -227,7 +227,7 @@ html, body { margin: 0 !important; padding: 0 !important; height: auto !importan
 html { overflow-y: auto !important; overflow-x: hidden !important; scroll-behavior: smooth; }
 body { overflow: visible !important; }
 :root { --site-scale: 1; }
-.canva-page { position: relative; overflow: hidden; margin: 0 auto; width: calc(var(--page-width) * var(--site-scale) * 1px); height: calc(var(--page-height) * var(--site-scale) * 1px); }
+.canva-page { position: relative; overflow: hidden; margin: 0 auto; content-visibility: auto; width: calc(var(--page-width) * var(--site-scale) * 1px); height: calc(var(--page-height) * var(--site-scale) * 1px); }
 .canva-page > * { position: absolute; top: 0; left: 0; width: calc(var(--page-width) * 1px); height: calc(var(--page-height) * 1px); transform: scale(var(--site-scale)); transform-origin: 0 0; }
 .canva-lottie, .canva-video { display: block; width: 100%; height: 100%; }
 .canva-video { object-fit: cover; }
