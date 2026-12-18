@@ -175,8 +175,15 @@
     // crops leave it out and no seams show between them.
     var base = c.querySelector("._6t4CHA");
     if (base) base.remove();
-    topItems(c).forEach(function (e) {
-      if (e.querySelector("video") || coverage(geom(e)) >= 0.6) { e.remove(); return; }
+    // Items drawn before a full-section background lie under it and are never
+    // seen in the design; once that background is taken out of the crop they
+    // would show through, so they go too.
+    var items = topItems(c), under = 0;
+    items.forEach(function (e, i) {
+      if (!e.querySelector("video") && coverage(geom(e)) >= 0.6) under = i;
+    });
+    items.forEach(function (e, i) {
+      if (i < under || e.querySelector("video") || coverage(geom(e)) >= 0.6) { e.remove(); return; }
       if (spec.lines === false && !e.querySelector("img")) {
         var d = geom(e);
         if (d.w <= 4 || d.h <= 4) { e.remove(); return; }
