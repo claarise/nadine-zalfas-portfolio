@@ -227,11 +227,25 @@ html, body { margin: 0 !important; padding: 0 !important; height: auto !importan
 html { overflow-y: auto !important; overflow-x: hidden !important; scroll-behavior: smooth; }
 body { overflow: visible !important; }
 :root { --site-scale: 1; }
-.canva-page { position: relative; overflow: hidden; margin: 0 auto; content-visibility: auto; width: calc(var(--page-width) * var(--site-scale) * 1px); height: calc(var(--page-height) * var(--site-scale) * 1px); }
-.canva-page > * { position: absolute; top: 0; left: 0; width: calc(var(--page-width) * 1px); height: calc(var(--page-height) * 1px); transform: scale(var(--site-scale)); transform-origin: 0 0; }
+.canva-page { position: relative; overflow: hidden; margin: 0 auto; content-visibility: auto; width: 100%; height: calc(var(--page-height) * var(--site-scale) * 1px); }
+.canva-page > * { position: absolute; top: 0; left: calc(50% - var(--page-width) * var(--site-scale) * .5px); width: calc(var(--page-width) * 1px); height: calc(var(--page-height) * 1px); transform: scale(var(--site-scale)); transform-origin: 0 0; }
 .canva-lottie, .canva-video { display: block; width: 100%; height: 100%; }
 .canva-video { object-fit: cover; }
 a.canva-link { color: inherit; text-decoration: inherit; }
 a.canva-link:hover, a.canva-link:focus-visible { text-decoration: underline; }
 .canva-link-area { position: absolute; inset: 0; z-index: 1; }
 .canva-link-area:focus-visible { outline: 3px solid #4a7ff7; outline-offset: 2px; }
+/* Phone layout, built by responsive.js */
+html:not(.m) main { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+html.m main > .canva-page { display: none; }
+.m-page { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+.m-page.m-fill { min-height: 100vh; min-height: 100svh; }
+.m-grow { flex: 1 1 0; }
+.m-crop { position: relative; overflow: hidden; width: 100%; flex: none; }
+.m-crop > div { position: absolute; top: 0; left: 0; width: 1366px; height: 768px; transform-origin: 0 0; }
+.m-text { width: 100%; box-sizing: border-box; padding: 4px 24px 16px; flex: none; }
+.m-text p { margin: 0; text-align: center; }
+.m-media { width: calc(100% - 32px); margin: 8px 16px 20px; flex: none; }
+.m-media video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+html.m main { padding-top: 0; }
+html.m .site-nav ~ main > .m-page:first-child { padding-top: 56px; }
